@@ -1,6 +1,7 @@
 // src/main.js — arranque y orquestación
 import "./style.css";
 import { estado } from "./estado.js";
+import { agregarTarea, toggleTarea, borrarTarea } from "./tareas.js";
 import { render } from "./dom.js";
 
 // 1. Muestra los datos estructurados en la consola de DevTools
@@ -13,3 +14,48 @@ titulo.classList.add("titulo");
 
 // 3. Renderiza la lista y el resumen
 render();
+
+// 4. Activa el modo oscuro
+const btnTema = document.querySelector("#btn-tema");
+
+btnTema.addEventListener("click", (e) => {
+  console.log("Tipo de evento:", e.type);
+  console.log("Elemento pulsado:", e.target);
+  document.body.classList.toggle("oscuro");
+});
+
+// 5. Crea tareas desde el formulario
+const form = document.querySelector("#form-tarea");
+const input = document.querySelector("#input-tarea");
+
+form.addEventListener("submit", (e) => {
+  e.preventDefault();
+
+  const texto = input.value.trim();
+  if (!texto) return;
+
+  estado.tareas = agregarTarea(estado.tareas, texto);
+  input.value = "";
+  input.focus();
+  render();
+});
+
+// 6. Gestiona las acciones de tareas con delegación de eventos
+const lista = document.querySelector("#lista");
+
+lista.addEventListener("click", (e) => {
+  const boton = e.target.closest("button[data-accion]");
+  if (!boton) return;
+
+  const elemento = boton.closest("li");
+  const id = Number(elemento.dataset.id);
+  const accion = boton.dataset.accion;
+
+  if (accion === "toggle") {
+    estado.tareas = toggleTarea(estado.tareas, id);
+    render();
+  } else if (accion === "borrar") {
+    estado.tareas = borrarTarea(estado.tareas, id);
+    render();
+  }
+});
