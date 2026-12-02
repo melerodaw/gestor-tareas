@@ -1,7 +1,12 @@
 // src/main.js — arranque y orquestación
 import "./style.css";
 import { estado } from "./estado.js";
-import { agregarTarea, toggleTarea, borrarTarea } from "./tareas.js";
+import {
+  agregarTarea,
+  toggleTarea,
+  borrarTarea,
+  borrarCompletadas,
+} from "./tareas.js";
 import { render } from "./dom.js";
 
 // 1. Muestra los datos estructurados en la consola de DevTools
@@ -82,4 +87,11 @@ lista.addEventListener("click", (e) => {
     estado.tareas = borrarTarea(estado.tareas, id);
     render();
   }
+});
+
+const btnLimpiar = document.querySelector("#btn-limpiar");
+
+btnLimpiar.addEventListener("click", () => {
+  estado.tareas = borrarCompletadas(estado.tareas);
+  render();
 });
