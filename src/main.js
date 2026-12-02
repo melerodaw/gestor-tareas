@@ -37,13 +37,27 @@ document.addEventListener("keydown", (e) => {
 // 5. Crea tareas desde el formulario
 const form = document.querySelector("#form-tarea");
 const input = document.querySelector("#input-tarea");
+const errorForm = document.querySelector("#error-form");
 
 form.addEventListener("submit", (e) => {
   e.preventDefault();
 
   const texto = input.value.trim();
-  if (!texto) return;
+  if (!texto) {
+    errorForm.textContent = "Escribe una tarea antes de añadir.";
+    input.focus();
+    return;
+  }
 
+  const duplicada = estado.tareas.some(
+    (tarea) => tarea.texto.trim().toLowerCase() === texto.toLowerCase()
+  );
+  if (duplicada) {
+    errorForm.textContent = "Esa tarea ya está en la lista.";
+    return;
+  }
+
+  errorForm.textContent = "";
   estado.tareas = agregarTarea(estado.tareas, texto);
   input.value = "";
   input.focus();

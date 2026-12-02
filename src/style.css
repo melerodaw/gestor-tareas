@@ -7,6 +7,15 @@ body.oscuro {
   color: #e2e8f0;
 }
 
+#error-form {
+  color: #b91c1c;
+  font-size: 0.9rem;
+}
+
+body.oscuro #error-form {
+  color: #fca5a5;
+}
+
 li {
   display: flex;
   align-items: center;
