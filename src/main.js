@@ -18,10 +18,20 @@ render();
 // 4. Activa el modo oscuro
 const btnTema = document.querySelector("#btn-tema");
 
-btnTema.addEventListener("click", (e) => {
-  console.log("Tipo de evento:", e.type);
-  console.log("Elemento pulsado:", e.target);
+function cambiarTema() {
   document.body.classList.toggle("oscuro");
+  btnTema.textContent = document.body.classList.contains("oscuro")
+    ? "☀️ Modo claro"
+    : "🌙 Modo oscuro";
+}
+
+btnTema.addEventListener("click", cambiarTema);
+
+document.addEventListener("keydown", (e) => {
+  if (e.key !== "Escape") return;
+
+  document.body.classList.remove("oscuro");
+  btnTema.textContent = "🌙 Modo oscuro";
 });
 
 // 5. Crea tareas desde el formulario
